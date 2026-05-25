@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.csu.jpetstore.persistence.AccountMapper">
+    <insert id="insert" parameterType="org.csu.jpetstore.domain.Account">
+        INSERT INTO account (
+            userid,email, firstname, lastname, status, addr1, addr2, city, state, zip, country, phone, favcategory
+        ) VALUES (
+         #{userid},#{email}, #{firstname}, #{lastname}, #{status}, #{addr1}, #{addr2}, #{city}, #{state}, #{zip}, #{country}, #{phone}, #{favcategory}
+        )
+    </insert>
+
+    <!-- 删除操作 -->
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM account
+        WHERE userid = #{userid}
+    </delete>
+
+    <!-- 更新操作 -->
+    <update id="update" parameterType="org.csu.jpetstore.domain.Account">
+        UPDATE account
+        SET
+            userid = #{userid},
+            email = #{email},
+            firstname = #{firstname},
+            lastname = #{lastname},
+            status = #{status},
+            addr1 = #{addr1},
+            addr2 = #{addr2},
+            city = #{city},
+            state = #{state},
+            zip = #{zip},
+            country = #{country},
+            phone = #{phone},
+            favcategory = #{favcategory}
+        WHERE userid = #{userid}
+    </update>
+
+    <!-- 查询操作 -->
+    <select id="query" parameterType="org.csu.jpetstore.domain.Account" resultType="org.csu.jpetstore.domain.Account">
+        SELECT * FROM account
+        WHERE 1=1
+        <if test="email != null and email != ''">
+            AND email = #{email}
+        </if>
+        <if test="firstname != null and firstname != ''">
+            AND firstname = #{firstname}
+        </if>
+        <if test="lastname != null and lastname != ''">
+            AND lastname = #{lastname}
+        </if>
+        <if test="userid != null and userid != ''">
+            AND userid = #{userid}
+        </if>
+        <if test="favcategory != null and favcategory != ''">
+            AND favcategory = #{favcategory}
+        </if>
+    </select>
+
+    <!-- 根据 ID 查询操作 -->
+    <select id="getById" parameterType="java.lang.String" resultType="org.csu.jpetstore.domain.Account">
+        SELECT * FROM account
+        WHERE userid = #{userid}
+    </select>
+
+    <update id="resetPassword">
+        UPDATE signon SET password = #{password} WHERE username = #{userid}
+    </update>
+
+</mapper>

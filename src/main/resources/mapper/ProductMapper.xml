@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.csu.jpetstore.persistence.ProductMapper">
+    <select id="getProduct" resultType="Product">
+        SELECT
+            PRODUCTID,
+            NAME,
+            DESCN as description,
+            CATEGORY as categoryId
+        FROM PRODUCT
+        WHERE PRODUCTID = #{productId}
+    </select>
+
+    <select id="getProductListByCategory" resultType="Product">
+        SELECT
+            PRODUCTID,
+            NAME,
+            DESCN as description,
+            CATEGORY as categoryId
+        FROM PRODUCT
+        WHERE CATEGORY = #{value}
+    </select>
+
+    <insert id="insertProduct" parameterType="Product">
+        INSERT INTO PRODUCT (PRODUCTID, NAME, DESCN, CATEGORY)
+        VALUES (#{productId}, #{name}, #{description}, #{categoryId})
+    </insert>
+
+    <update id="updateProduct" parameterType="Product">
+        UPDATE PRODUCT
+        SET NAME = #{name},
+            DESCN = #{description},
+            CATEGORY = #{categoryId}
+        WHERE PRODUCTID = #{productId}
+    </update>
+
+    <delete id="deleteItemByProduct" parameterType="string">
+        DELETE FROM ITEM WHERE PRODUCTID = #{productId}
+    </delete>
+
+    <delete id="deleteProduct" parameterType="string">
+        DELETE FROM PRODUCT WHERE PRODUCTID = #{productId}
+    </delete>
+</mapper>

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./mvnw clean *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(mysql -u root -p123456 -h 127.0.0.1 mypetstore -e 'CREATE TABLE IF NOT EXISTS admin \\( *)",
+      "Bash(mysql -u root -p123456 -h 127.0.0.1 mypetstore -e \"DESCRIBE admin;\")",
+      "Bash(mysql -u root -p123456 -h 127.0.0.1 mypetstore -e \"SHOW TABLES;\")",
+      "Bash(mysql -u root -p123456 -h 127.0.0.1 mypetstore -e ' *)"
+    ]
+  }
+}

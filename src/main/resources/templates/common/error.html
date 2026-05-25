@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:c="http://java.sun.com/jsp/jstl/core">
+<head>
+    <meta charset="UTF-8">
+    <title>Error Page</title>
+</head>
+<body>
+    <header th:replace="top"></header>
+    <c:out value="${sessionScope.errorMsg}"></c:out>
+    <footer th:replace="bottom"></footer>
+</body>
+</html>
